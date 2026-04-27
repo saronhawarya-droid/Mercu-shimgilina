@@ -1,0 +1,1153 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shimgilina Invitation - Alex & Mihret</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&family=Pinyon+Script&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+    rel="stylesheet">
+</head>
+
+<style>
+  @import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Noto+Sans+Ethiopic:wght@300;500&family=Montserrat:wght@200;400;600&display=swap");
+
+  :root {
+    --gold: #d4af37;
+    --light-gold: #f4e1a1;
+    --bg-dark: #0a0a0a;
+    --card-bg: #161616;
+    --text-main: #ffffff;
+    --text-muted: #a0a0a0;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    font-family: 'Montserrat', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  /* ====================== ENVELOPE STYLES ====================== */
+  .invitation-wrapper {
+    max-width: 500px;
+    width: 100%;
+    height: 90vh;
+    max-height: 700px;
+    margin: 0;
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+  }
+
+  .envelope {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #000000;
+    border-radius: 20px;
+    box-shadow: 0 20px 30px rgba(0, 0, 0, 0.7);
+    z-index: 20;
+    cursor: pointer;
+    transition: opacity 0.8s ease, transform 0.8s ease;
+    transform-style: preserve-3d;
+    border: 2px solid #d4af37;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .envelope-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 0;
+    border-left: 250px solid transparent;
+    border-right: 250px solid transparent;
+    border-top: 150px solid #1a1a1a;
+    transition: transform 0.6s ease;
+    transform-origin: top center;
+    z-index: 21;
+    pointer-events: none;
+  }
+
+  @media (max-width: 500px) {
+    .envelope-flap {
+      border-left: 50vw solid transparent;
+      border-right: 50vw solid transparent;
+      border-top: 30vw solid #1a1a1a;
+    }
+  }
+
+  .envelope-body {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 80%;
+    background: #000000;
+    border-radius: 0 0 20px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    box-sizing: border-box;
+  }
+
+  .envelope-border {
+    width: 100%;
+    height: 100%;
+    border: 2px solid #d4af37;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    box-sizing: border-box;
+    background: rgba(212, 175, 55, 0.02);
+  }
+
+  .monogram {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(5px, 2vw, 15px);
+    margin-bottom: clamp(10px, 3vh, 20px);
+  }
+
+  .letter {
+    font-size: clamp(3rem, 15vw, 6rem);
+    font-weight: 700;
+    color: #d4af37;
+    text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+    line-height: 1;
+  }
+
+  .ampersand {
+    font-size: clamp(2rem, 8vw, 4rem);
+    color: #d4af37;
+    opacity: 0.8;
+    font-family: 'Times New Roman', serif;
+    transform: rotate(15deg);
+    display: inline-block;
+  }
+
+  .open-hint {
+    font-size: clamp(0.6rem, 2vw, 0.9rem);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border-top: 1px solid #d4af37;
+    padding-top: 8px;
+    opacity: 0.7;
+    color: #d4af37;
+  }
+
+  .envelope.open {
+    opacity: 0;
+    transform: translateY(-30px);
+    pointer-events: none;
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .envelope.open .envelope-flap {
+    transform: rotateX(180deg);
+  }
+
+  /* ====================== NEW HERO SECTION ====================== */
+  .hero-header {
+    position: relative;
+    width: 100%;
+    height: 75vh;
+    min-height: 500px;
+    overflow: hidden;
+    border-radius: 20px;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  }
+
+  .hero-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+  }
+
+  .hero-img-animated {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.25);
+    transition: transform 12s cubic-bezier(0.25, 0.1, 0.25, 1);
+    will-change: transform;
+  }
+
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom,
+        rgba(0, 0, 0, 0.15) 30%,
+        rgba(0, 0, 0, 0.75) 65%,
+        rgba(0, 0, 0, 0.92) 100%);
+    z-index: 2;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 3;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 40px 24px 50px;
+    text-align: center;
+  }
+
+  .hero-subtitle {
+    font-family: 'Montserrat', system-ui, sans-serif;
+    font-size: 1.8rem;
+    font-weight: 500;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+    opacity: 0.95;
+  }
+
+  /* Animation base states */
+  .animate-item {
+    opacity: 0;
+    transform: translateY(50px);
+    transition:
+      opacity 1.2s cubic-bezier(0.25, 0.1, 0.25, 1),
+      transform 1.2s cubic-bezier(0.25, 0.1, 0.25, 1);
+    will-change: opacity, transform;
+  }
+
+  /* Triggered when envelope opens */
+  .container.revealed .hero-img-animated {
+    transform: scale(1);
+  }
+
+  .container.revealed .animate-item {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Staggered animation delays */
+  .container.revealed .animate-item:nth-child(1) {
+    transition-delay: 0.6s;
+  }
+
+  .container.revealed .animate-item:nth-child(2) {
+    transition-delay: 0.7s;
+  }
+
+  .container.revealed .animate-item:nth-child(3) {
+    transition-delay: 0.8s;
+  }
+
+  .container.revealed .animate-item:nth-child(4) {
+    transition-delay: 0.9s;
+  }
+
+  /* Optional hover effect on larger screens */
+  @media (min-width: 992px) {
+    .hero-header:hover .hero-img-animated {
+      transform: scale(1.8);
+      transition-duration: 8s;
+    }
+  }
+
+  /* Responsive adjustments for hero */
+  @media (max-width: 768px) {
+    .hero-header {
+      height: 70vh;
+      border-radius: 16px;
+      margin-bottom: 25px;
+    }
+
+
+    .hero-content {
+      padding: 30px 20px 40px;
+    }
+
+    .hero-subtitle {
+      font-size: 1.5rem;
+      letter-spacing: 3px;
+    }
+  }
+
+  /* ====================== MAIN CONTAINER ====================== */
+  .container {
+    position: relative;
+    z-index: 10;
+    background: var(--bg-dark);
+    border-radius: 20px;
+    padding: 15px 15px 0 15px;
+    height: 100%;
+    overflow-y: auto;
+    transform: scale(0.98);
+    opacity: 0.98;
+    transition: transform 0.6s ease, opacity 0.6s ease;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    text-align: center;
+  }
+
+  .container::-webkit-scrollbar {
+    display: none;
+  }
+
+  .container.revealed {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  /* ====================== REST OF THE STYLES (unchanged) ====================== */
+  header {
+    display: none;
+    /* Old header is replaced by new hero */
+  }
+
+  .scripture-box {
+    margin: 30px 0;
+    padding: 0 10px;
+  }
+
+  .eth-verse {
+    font-family: "Noto Sans Ethiopic";
+    color: var(--gold);
+    font-size: 1rem;
+    margin-bottom: 8px;
+    line-height: 1.4;
+  }
+
+  .en-verse {
+    font-family: "Cinzel";
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    font-style: italic;
+  }
+
+  /* Countdown */
+  .countdown {
+    padding: 25px 15px;
+    background-image: url(./image/count.png);
+    background-position: center;
+    background-size: 80%;
+
+    border-radius: 20px;
+    margin-bottom: 40px;
+    border: 1px solid rgba(212, 175, 55, 0.2);
+  }
+
+  #timer {
+    display: flex;
+    justify-content: space-around;
+  }
+
+  .timer-unit span:first-child {
+    display: block;
+    font-size: 3.1rem;
+    font-family: "Cinzel", serif;
+    color: var(--gold);
+    font-weight: bolder;
+  }
+
+  .timer-label {
+    font-size: 0.6rem;
+    color: wheat;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .count-text {
+    font-family: "Cinzel", serif;
+    color: var(--gold);
+  }
+
+  /* Section Titles */
+  .section-title {
+    font-family: "Pinyon Script", cursive;
+    color: var(--gold);
+    margin: 30px 0 20px;
+
+    letter-spacing: 2px;
+    font-size: 2.5rem;
+  }
+
+  /* Calendar */
+  .calendar-container {
+    width: 100%;
+    background-image: url(./image/calander4.png);
+    background-position: center;
+    background-size: 95%;
+    border-radius: 15px;
+    overflow: hidden;
+    margin-bottom: 40px;
+    border: 1px solid #222;
+  }
+
+  .calendar-header {
+    background: #1a1a1a;
+    padding: 15px;
+    color: var(--gold);
+    font-family: "Cinzel";
+    font-size: 0.9rem;
+  }
+
+  .calendar-grid {
+    width: 100%;
+    color: gold;
+    border-collapse: collapse;
+    font-size: 0.8rem;
+  }
+
+  th {
+    padding: 10px 0;
+    color: white;
+    font-weight: normal;
+  }
+
+  td {
+    height: 60px;
+    border: 0.5px solid gray;
+    vertical-align: middle;
+  }
+
+  .eth-date {
+    font-size: 1.1rem;
+    font-weight: bolder;
+    color: rgb(191, 194, 9);
+    font-family: "Cinzel";
+    display: block;
+  }
+
+  .greg-date {
+    font-size: 0.8rem;
+    color: wheat;
+  }
+
+  .wedding-day {
+    background: var(--gold) !important;
+  }
+
+  .wedding-day .eth-date,
+  .wedding-day .greg-date {
+    color: #000 !important;
+    font-weight: bold;
+  }
+
+  /* Timeline */
+  .timeline {
+    position: relative;
+    width: 90%;
+    margin: 0 auto 40px;
+    text-align: left;
+  }
+
+  .timeline::before {
+    content: "";
+    position: absolute;
+    left: 15px;
+    top: 0;
+    width: 1px;
+    height: 100%;
+    background: var(--gold);
+    opacity: 0.3;
+  }
+
+  .timeline-item {
+    position: relative;
+    padding-left: 45px;
+    margin-bottom: 25px;
+  }
+
+  .timeline-dot {
+    position: absolute;
+    left: 9px;
+    top: 5px;
+    width: 12px;
+    height: 12px;
+    background: var(--bg-dark);
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+  }
+
+  .timeline-time {
+    font-family: "Cinzel";
+    color: var(--gold);
+    font-size: 0.8rem;
+    font-weight: bold;
+  }
+
+  .timeline-content h4 {
+    color: var(--light-gold);
+    font-size: 1rem;
+    margin: 2px 0;
+  }
+
+  .timeline-content p {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    line-height: 1.3;
+  }
+
+  /* Maps */
+  .map-container {
+    margin-bottom: 40px;
+  }
+
+  .map-tabs {
+    display: flex;
+    overflow-x: auto;
+    gap: 10px;
+    padding: 10px 0;
+    scrollbar-width: none;
+    border-bottom: 1px solid #333;
+    margin-bottom: 20px;
+  }
+
+  .map-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tab-btn {
+    background: transparent;
+    color: var(--text-muted);
+    border: 1px solid #333;
+    padding: 8px 20px;
+    border-radius: 20px;
+    white-space: nowrap;
+    font-family: 'Cinzel', serif;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .tab-btn.active {
+    background: var(--gold);
+    color: #000;
+    border-color: var(--gold);
+  }
+
+  .map-anchor {
+    display: block;
+    position: relative;
+    text-decoration: none;
+    border-radius: 15px;
+    overflow: hidden;
+    margin-bottom: 15px;
+    border: 1px solid #333;
+  }
+
+  .map-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold);
+    font-family: 'Cinzel', serif;
+    font-size: 0.8rem;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 5;
+  }
+
+  .map-anchor:hover .map-overlay {
+    opacity: 1;
+    background: rgba(0, 0, 0, 0.4);
+  }
+
+  .map-anchor iframe {
+    display: block;
+    pointer-events: none;
+  }
+
+  .map-content {
+    display: none;
+    animation: fadeIn 0.5s ease;
+  }
+
+  .map-content.active {
+    display: block;
+  }
+
+  .map-display iframe {
+    border-radius: 15px;
+    border: 1px solid #333;
+    margin-bottom: 15px;
+  }
+
+  @keyframes fadeIn {
+
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Gallery */
+  .scrolling-wrapper {
+    display: flex;
+    overflow-x: auto;
+    gap: 12px;
+    padding: 10px 0 30px;
+    scrollbar-width: none;
+  }
+
+  .scrolling-wrapper::-webkit-scrollbar {
+    display: none;
+  }
+
+  .gallery-card {
+    flex: 0 0 200px;
+    height: 280px;
+    border-radius: 15px;
+    overflow: hidden;
+    border: 1px solid #333;
+  }
+
+  .gallery-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+
+
+  /* Final Message & Telegram Section */
+  .final-message {
+    padding: 40px 20px 60px;
+    background: linear-gradient(to bottom, transparent, rgba(212, 175, 55, 0.05));
+    border-radius: 20px;
+  }
+
+  .message-box {
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+    background: rgba(22, 22, 22, 0.5);
+  }
+
+  .telegram-section {
+    text-align: center;
+  }
+
+  .telegram-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--gold);
+    color: #000;
+    text-decoration: none;
+    padding: 12px 25px;
+    border-radius: 30px;
+    font-family: 'Cinzel', serif;
+    font-size: 0.85rem;
+    font-weight: bold;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 15px rgba(212, 175, 55, 0.2);
+  }
+
+  .telegram-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+    background: var(--light-gold);
+  }
+
+  .telegram-btn svg {
+    fill: #000;
+  }
+</style>
+
+<body>
+  <div class="invitation-wrapper">
+    <!-- Envelope -->
+    <div class="envelope" id="envelope">
+      <div class="envelope-flap">
+        <div class="flap-decoration"></div>
+      </div>
+      <div class="envelope-body">
+        <div class="envelope-border">
+          <div class="monogram">
+            <span class="letter">A</span>
+            <span class="ampersand">&</span>
+            <span class="letter">M</span>
+          </div>
+          <div class="open-hint">touch to open</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Invitation Content -->
+    <div class="container" id="invitationContent">
+      <!-- ===== NEW ANIMATED HERO SECTION ===== -->
+      <div class="hero-header">
+        <div class="hero-bg">
+          <img src="./image/hero.jpg" class="hero-img-animated" alt="Mihret & Alex" />
+        </div>
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content">
+          <div class="animate-item">
+            <h2 class="hero-subtitle">አሌክስ & ሚህረት <br> ALEX & MIHRET</h2>
+          </div>
+
+          <div class="animate-item">
+            <div class="date-display">ግንቦት 2018 | May 2026</div>
+          </div>
+        </div>
+      </div>
+
+      <section class="scripture-box">
+        <p class="eth-verse">
+          "ሙሽራይቱ ያለችው እርሱ ሙሽራ ነው፤ ቆሞ የሚሰማው ሚዜው ግን በሙሽራው ድምጽ እጅግ ደስ ይለዋል። እንግዲህ ይህ ደስታዬ ተፈጸመ።"
+        </p>
+        <p class="en-verse">
+          "He that hath the bride is the bridegroom: but the friend of the bridegroom, which standeth and heareth him,
+          rejoiceth greatly because of the bridegroom's voice: this my joy therefore is fulfilled"
+        </p>
+        <p style="color: var(--gold); font-size: 0.7rem; margin-top: 5px">
+          JOHN 3:29
+        </p>
+        <br>
+        <br>
+        <h2 class="eth-verse">ውድ ቤተሰቦቻችን እና ጓደኞቻችን</h2>
+
+        <p> እነሆ በእግዚአብሔር ፈቃድ የሽምግልና ሥነ-ሥርዓታችንን ለመፈጸም ተዘጋጅተናል።
+          በመሆኑም ከታች በተጠቀሰው ጊዜና ቦታ ተገኝታችሁ የደስታችን ተካፋይ እንዲሆኑ ስንጋብዝዎት በታላቅ ደስታ ነው።
+        </p>
+        <br>
+        <p>የማይደገም እና የማይረሳ ቀናችንን ከእኛ ጋር ቢያሳልፉ ደስታችን እጥፍ ድርብ ነው።</p>
+        <br>
+        <p> <strong>አቶ አሌክስ</strong> እና <strong>ወ/ሮ ሚህረት</strong></p>
+      </section>
+
+      <section class="countdown">
+        <h2 class="count-text">ሽምግልናው እስከ መጀመሩ!</h2>
+        <br>
+        <div id="timer">
+          <div class="timer-unit">
+            <span id="days">00</span><span class="timer-label">Days</span>
+          </div>
+          <div class="timer-unit">
+            <span id="hours">00</span><span class="timer-label">Hrs</span>
+          </div>
+          <div class="timer-unit">
+            <span id="mins">00</span><span class="timer-label">Mins</span>
+          </div>
+          <div class="timer-unit">
+            <span id="secs">00</span><span class="timer-label">Secs</span>
+          </div>
+        </div>
+        <br>
+        <h2 class="count-text">ቀኑን እንዳይረሱት!!!</h2>
+        <br>
+      </section>
+
+      <h3 class="section-title">Shimgilina Ceremony</h3>
+      <section class="calendar-container">
+        <div class="calendar-header">ግንቦት 2018 | May 2026</div>
+        <table class="calendar-grid">
+          <thead>
+            <tr>
+              <th>Sun</th>
+              <th>Mon</th>
+              <th>Tue</th>
+              <th>Wed</th>
+              <th>Thu</th>
+              <th>Fri</th>
+              <th>Sat</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Your calendar rows remain unchanged -->
+            <tr>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td>
+                <span class="eth-date">1</span><span class="greg-date">9</span>
+              </td>
+              <td>
+                <span class="eth-date">2</span><span class="greg-date">10</span>
+              </td>
+              <td>
+                <span class="eth-date">3</span><span class="greg-date">11</span>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="eth-date">4</span><span class="greg-date">12</span>
+              </td>
+              <td>
+                <span class="eth-date">5</span><span class="greg-date">13</span>
+              </td>
+              <td>
+                <span class="eth-date">6</span><span class="greg-date">14</span>
+              </td>
+              <td>
+                <span class="eth-date">7</span><span class="greg-date">15</span>
+              </td>
+              <td>
+                <span class="eth-date">8</span><span class="greg-date">16</span>
+              </td>
+              <td>
+                <span class="eth-date">9</span><span class="greg-date">17</span>
+              </td>
+              <td>
+                <span class="eth-date">10</span><span class="greg-date">18</span>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="eth-date">11</span><span class="greg-date">19</span>
+              </td>
+              <td>
+                <span class="eth-date">12</span><span class="greg-date">20</span>
+              </td>
+              <td>
+                <span class="eth-date">13</span><span class="greg-date">21</span>
+              </td>
+              <td>
+                <span class="eth-date">14</span><span class="greg-date">22</span>
+              </td>
+              <td>
+                <span class="eth-date">15</span><span class="greg-date">23</span>
+              </td>
+              <td>
+                <span class="eth-date">16</span><span class="greg-date">24</span>
+              </td>
+              <td>
+                <span class="eth-date">17</span><span class="greg-date">25</span>
+              </td>
+            </tr>
+            <tr>
+              <td class="wedding-day">
+                <span class="eth-date">18</span><span class="greg-date">26</span>
+              </td>
+              <td>
+                <span class="eth-date">19</span><span class="greg-date">27</span>
+              </td>
+              <td>
+                <span class="eth-date">20</span><span class="greg-date">28</span>
+              </td>
+              <td>
+                <span class="eth-date">21</span><span class="greg-date">29</span>
+              </td>
+              <td>
+                <span class="eth-date">22</span><span class="greg-date">30</span>
+              </td>
+              <td>
+                <span class="eth-date">23</span><span class="greg-date">1</span>
+              </td>
+              <td>
+                <span class="eth-date">24</span><span class="greg-date">2</span>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="eth-date">25</span><span class="greg-date">3</span>
+              </td>
+              <td>
+                <span class="eth-date">26</span><span class="greg-date">4</span>
+              </td>
+              <td>
+                <span class="eth-date">27</span><span class="greg-date">5</span>
+              </td>
+              <td>
+                <span class="eth-date">28</span><span class="greg-date">6</span>
+              </td>
+              <td>
+                <span class="eth-date">29</span><span class="greg-date">7</span>
+              </td>
+              <td>
+                <span class="eth-date">30</span><span class="greg-date">8</span>
+              </td>
+              <td></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+      <h3 class="section-title">Schedule</h3>
+
+      <div class="timeline">
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-time">03:00 (LT)</div>
+          <div class="timeline-content">
+            <h4>Arriving At The Grooms's House</h4>
+            <p>አያት ዞን 1</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-time">04:00 (LT)</div>
+          <div class="timeline-content">
+            <h4>Arriving At The Bride's House</h4>
+            <p>አያት ዞን 3</p>
+          </div>
+        </div>
+
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-time">05:00 (LT)</div>
+          <div class="timeline-content">
+            <h4>Going To The Venue</h4>
+            <p>ጉዞ ወደ አዳራሽ</p>
+          </div>
+        </div>
+
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-time">06:30 (LT)</div>
+          <div class="timeline-content">
+            <h4>Lunch Program</h4>
+            <p>East West | Gofa Mebrat</p>
+            <p style="font-size: 0.7rem; color: var(--gold)">
+              XP9X+MV5, Addis Ababa, Ethiopia
+            </p>
+          </div>
+        </div>
+      </div>
+      </section>
+      <section>
+        <h3 class="section-title">Locations</h3>
+        <div class="map-container">
+
+          <!-- Tab buttons (for visual selection only) -->
+
+          <!-- Map - Always visible -->
+          <div class="map-display">
+            <div id="dinner" class="map-content active">
+
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3941.0325096643937!2d38.74715387384831!3d8.96915148992531!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x164b840f18c9e7fd%3A0x6fff5ee2cb351002!2sEast%20West%20%7C%20Gofa%20Mebrat!5e0!3m2!1sen!2set!4v1775851020116!5m2!1sen!2set"
+                width="99%" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"></iframe>
+
+
+            </div>
+          </div>
+
+
+      </section>
+      <section>
+        <h3 class="section-title">Highlights</h3>
+        <div class="scrolling-wrapper">
+          <div class="gallery-card">
+            <img src="./image/photo_2026-04-03_09-16-30.jpg" alt="" />
+          </div>
+          <div class="gallery-card">
+            <img src="./image/new.jpg" alt="" />
+          </div>
+          <div class="gallery-card">
+            <img src="./image/photo_2026-04-03_09-16-56.jpg" alt="" />
+          </div>
+          <div class="gallery-card">
+            <img src="./image/photo_2026-04-03_09-16-35.jpg" alt="" />
+          </div>
+          <div class="gallery-card">
+            <img src="./image/photo_2026-04-03_12-13-08.jpg" alt="" />
+          </div>
+          <div class="gallery-card">
+            <img src="./image/new2.jpg" alt="" />
+          </div>
+          <div class="gallery-card">
+            <img src="./image/photo_2026-04-03_12-13-01.jpg" alt="" />
+          </div>
+          <div class="gallery-card">
+            <img src="./image/photo_2026-04-03_12-13-07.jpg" alt="" />
+          </div>
+          <div class="gallery-card">
+            <img src="./image/photo_2026-04-03_09-16-48.jpg" alt="" />
+          </div>
+          <div class="gallery-card">
+            <img src="./image/photo_2026-04-03_09-16-42.jpg" alt="" />
+          </div>
+          <div class="gallery-card">
+            <img src="./image/date.jpg" alt="" />
+          </div>
+        </div>
+      </section>
+      <section class="final-message">
+
+        <div class="message-box">
+          <p class="eth-verse">መገኘትዎ ለደስታችን ትልቅ ትርጉም አለው።</p>
+          <p class="en-verse">"Your presence means the world to us as we begin this new chapter together."</p>
+        </div>
+
+        <div class="telegram-section">
+          <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 15px;">
+            እባክዎን ያነሷቸውን ፎቶዎች እዚህ ያጋሩን፡<br>
+            Please share your photos with us here:
+          </p>
+          <a href="https://t.me/+HM3dTldn4X9kNTVk" target="_blank" class="telegram-btn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27-.02-.11.02-1.93 1.23-5.46 3.62-.51.35-.98.52-1.4.51-.46-.01-1.35-.26-2.01-.48-.81-.27-1.45-.42-1.39-.89.03-.24.36-.49.99-.75 3.88-1.69 6.47-2.8 7.76-3.32 3.69-1.5 4.46-1.76 4.96-1.77.11 0 .36.03.52.17.13.12.17.28.19.39.01.07.02.21.01.27z" />
+            </svg>
+            Send Photos via Telegram
+          </a>
+        </div>
+
+        <div id="qr-section"
+          style="display: none; text-align: center; margin-top: 30px; padding: 20px; border-top: 1px solid rgba(212, 175, 55, 0.2);">
+          <h2 id="guest-name-display"
+            style="color: var(--gold); font-family: 'Cinzel', serif; margin-bottom: 5px; text-transform: uppercase;">
+          </h2>
+
+          <h4 style="color: var(--text-muted); margin-bottom: 15px; font-size: 0.7rem; letter-spacing: 1px;">የእርስዎ መለያ |
+            YOUR ID</h4>
+
+          <div id="qrcode-container"
+            style="background: white; padding: 15px; display: inline-block; border-radius: 10px;">
+            <img id="qr-image" src="" alt="Guest QR Code" style="display: block; width: 150px; height: 150px;" />
+          </div>
+          <p id="guest-id-display"
+            style="margin-top: 10px; font-weight: bold; color: var(--gold); letter-spacing: 2px;"></p>
+        </div>
+
+        <div id="qr-section"
+          style="display: none; text-align: center; margin-top: 30px; padding: 20px; border-top: 1px solid rgba(212, 175, 55, 0.2);">
+          <h4 style="color: var(--gold); margin-bottom: 10px; font-family: 'Cinzel', serif;">የእርስዎ መለያ | YOUR ID</h4>
+          <div id="qrcode-container"
+            style="background: white; padding: 15px; display: inline-block; border-radius: 10px;">
+            <img id="qr-image" src="" alt="Guest QR Code" style="display: block; width: 150px; height: 150px;" />
+          </div>
+          <p id="guest-id-display"
+            style="margin-top: 10px; font-weight: bold; color: var(--gold); letter-spacing: 2px;"></p>
+        </div>
+      </section>
+    </div>
+  </div>
+
+
+  <script src="script.js"></script>
+
+  <script>// Countdown Logic
+    // Set the target to May 26, 2026, at 5:00 AM (your program start time)
+    const targetDate = new Date("May 24, 2026 05:00:00").getTime();
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const distance = targetDate - now;
+
+      // If the wedding has started or passed
+      if (distance < 0) {
+        document.getElementById("timer").innerHTML = "<h2 class='count-text'>The Celebration has Begun!</h2>";
+        return;
+      }
+
+      // Calculate precise time units
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      // Update HTML with padding (e.g., "05" instead of "5")
+      document.getElementById("days").innerText = days.toString().padStart(2, '0');
+      document.getElementById("hours").innerText = hours.toString().padStart(2, '0');
+      document.getElementById("mins").innerText = minutes.toString().padStart(2, '0');
+      document.getElementById("secs").innerText = seconds.toString().padStart(2, '0');
+    }
+
+    // Refresh every second
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+    // Animation Trigger on Envelope Click
+    const envelope = document.getElementById('envelope');
+    const container = document.querySelector('.container');
+
+    envelope.addEventListener('click', function () {
+      this.classList.add('open');
+      container.classList.add('revealed'); // This triggers both the zoom and staggered text
+    });
+
+    // Map Tab Logic
+    // Only handles button highlighting - map stays always visible
+    function activateTab(clickedButton) {
+      // Remove 'active' from all tab buttons
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+
+      // Make clicked button active
+      clickedButton.classList.add('active');
+    }
+
+    /**
+     * Single function to handle Guest Personalization and QR Generation
+     */
+    function setupGuestInvitation() {
+      const params = new URLSearchParams(window.location.search);
+      const guestId = params.get('id');
+      const guestName = params.get('nm');
+
+      if (guestId) {
+        const qrSection = document.getElementById('qr-section');
+        const qrImage = document.getElementById('qr-image');
+        const guestIdDisplay = document.getElementById('guest-id-display');
+        const guestNameDisplay = document.getElementById('guest-name-display');
+
+        if (qrSection) {
+          qrSection.style.display = 'block';
+
+          if (guestName && guestNameDisplay) {
+            guestNameDisplay.innerText = decodeURIComponent(guestName);
+          }
+
+          if (guestIdDisplay) {
+            guestIdDisplay.innerText = `ID: ${guestId}`;
+          }
+
+          // IMPORTANT: Ensure "AbelAndFre" matches your GitHub repository name exactly!
+          const checkinUrl = ``;
+          const qrApiUrl = ``;
+
+          qrImage.src = qrApiUrl;
+        }
+      }
+    }
+    window.addEventListener('load', setupGuestInvitation);</script>
+</body>
+
+</html>
